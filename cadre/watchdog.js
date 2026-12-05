@@ -116,8 +116,31 @@ async function checkMuse() {
     const r = await g.users.messages.list({ userId: 'me', q: 'subject:"[Muse leads]" newer_than:4d', maxResults: 1 });
     if (!(r.data.messages || []).length) problems.push(`Muse has ${queued} companies queued but has not emailed results in 4 days. Its schedule may have stopped.`);
   }
-  const r = await g.users.messages.list({ userId: 'me', q: '{subject:"[Muse reply]" subject:"[Muse note]"} is:unread newer_than:14d', maxResults: 10 });
+  // Only Muse messages from the last day, so one unread note is relayed once, not every run.
+  const r = await g.users.messages.list({ userId: 'me', q: '{subject:"[Muse reply]" subject:"[Muse note]"} is:unread newer_than:1d', maxResults: 10 });
   for (const msg of r.data.messages || []) notes.push(`Unread from Muse: ${await subj(msg.id)}`);
+}
+
+async function sameAsLastAlert() {
+  if (!process.env.GMAIL_OAUTH_REFRESH_TOKEN) return false;
+  try {
+    const { google } = require('googleapis');
+    const o = new google.auth.OAuth2(process.env.GMAIL_OAUTH_CLIENT_ID, process.env.GMAIL_OAUTH_CLIENT_SECRET);
+    o.setCredentials({ refresh_token: process.env.GMAIL_OAUTH_REFRESH_TOKEN });
+    const g = google.gmail({ version: 'v1', auth: o });
+    const r = await g.users.messages.list({ userId: 'me', q: 'subject:"[Aevon ALERT] Cadre pipeline" newer_than:7d', maxResults: 1 });
+    const id = (r.data.messages || [])[0]?.id;
+    if (!id) return false;
+    const m = await g.users.messages.get({ userId: 'me', id, format: 'full' });
+    const parts = [m.data.payload, ...(m.data.payload.parts || [])];
+    const data = parts.map(p => p.body && p.body.data).find(Boolean);
+    const body = data ? Buffer.from(data, 'base64').toString('utf8').replace(/\r/g, '') : '';
+    const listed = body.split('\n').filter(l => l.startsWith('- ') && !/^- Unread from Muse/.test(l)).map(l => l.slice(2).trim());
+    const now = problems.map(p => p.trim());
+    // Day counts in the wording change daily ("for 3 days", "for 4 days"); compare without digits.
+    const key = a => a.map(x => x.replace(/\d+/g, '#')).sort().join('|');
+    return listed.length === now.length && key(listed) === key(now);
+  } catch (e) { console.log(`repeat check failed, sending anyway: ${e.message}`); return false; }
 }
 
 (async () => {
@@ -136,6 +159,10 @@ async function checkMuse() {
   console.log(text);
   const relay = notes.some(n => n.startsWith('Unread from Muse'));
   if (DRY || (!problems.length && !relay) || !process.env.RESEND_API_KEY) return;
+  // Repeat suppression (2026-12-04, Aidan: "getting a ton of cadre emails. cut it"). The same
+  // alert went out twice a day for a week. Skip when the last alert in 7 days listed exactly
+  // these problems and there is no new Muse message to relay.
+  if (problems.length && !relay && await sameAsLastAlert()) { console.log('same problems as the last alert, not re-sent'); return; }
   const r = await fetch('https://api.resend.com/emails', { method: 'POST',
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ from: 'Aevon <aidan@aevon.ca>', to: ['aidan@aevon.ca'],

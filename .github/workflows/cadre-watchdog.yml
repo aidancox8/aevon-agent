@@ -2,13 +2,13 @@ name: Cadre - Watchdog
 
 # Emails aidan@aevon.ca when the Cadre pipeline has quietly stopped (cadre/watchdog.js): a broken
 # workflow file, a scheduled job that stopped succeeding, no sends for 2 working days, an empty
-# Muse queue, or an unread message from Muse. Silent when everything is fine.
+# Muse queue, or an unread message from Muse. Silent when everything is fine, and silent when the
+# problems are the same as the last alert in the past 7 days.
 # Also runs on any push that touches a workflow file, so a bad YAML edit is caught in minutes.
 
 on:
   schedule:
-    - cron: '30 16 * * 1-5'
-    - cron: '30 23 * * 1-5'
+    - cron: '30 16 * * 1-5'  # once a weekday, 8:30am PT. The 4:30pm run was dropped 2026-12-04 (too many emails).
   push:
     paths:
       - '.github/workflows/**'
