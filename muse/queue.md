@@ -1,4 +1,4 @@
-# Muse queue, 2026-12-12
+# Muse queue, 2026-12-15
 
 2 companies (of 2 waiting). For each, find the one person who owns staff certifications and training records.
 Under 200 staff: owner, president or general manager. 200 to 1000: HR or health & safety manager. Over 1000: contact_name "too large".
@@ -10,5 +10,5 @@ Research only. Private mode on. No messages, connection requests, follows or rea
 
 | id | company | city | website | posting says |
 |---|---|---|---|---|
-| a0b7b42b-402f-4249-a5e0-1a0ab7e496c1 | Aquatech Canadian Water Services | Cochrane, AB | aquatech-canadian.com | Track employee certifications and support renewal reminders in coordination with operation |
-| b5f92c90-8a2e-4798-922a-94f2671e0a56 | Trillium Guideway Partners | Toronto, ON | tgp.build | Maintain training records, certifications, and competency matrices to ensure accuracy and  |
+| abc55802-1c0f-4154-bd1c-f724e9ed41c4 | Great Slave Helicopters 2018 Ltd. | Yellowknife, NT |  | Maintain detailed repair, inspection and certification records and reports. |
+| a5f97bf1-7e96-43c3-a111-2c50907abb1e | Mulder Marine Ventures Ltd | Tofino, BC |  | Maintain detailed repair, inspection and certification records and reports. |
