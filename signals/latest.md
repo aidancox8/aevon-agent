@@ -1,5 +1,5 @@
 # Aevon warm signals
-generated_at: 2026-12-16T22:18:08.841Z
+generated_at: 2026-12-17T19:14:10.984Z
 window_hours: 24
 
 ## Watchlist activity (Vickers / Jean)
