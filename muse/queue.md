@@ -1,6 +1,6 @@
-# Muse queue, 2026-12-23
+# Muse queue, 2026-12-24
 
-0 companies (of 0 waiting). For each, find the one person who owns staff certifications and training records.
+1 companies (of 1 waiting). For each, find the one person who owns staff certifications and training records.
 Under 200 staff: owner, president or general manager. 200 to 1000: HR or health & safety manager. Over 1000: contact_name "too large".
 
 Email the result to aidan@aevon.ca with the subject "[Muse leads] YYYY-MM-DD" and ONLY a JSON array in the body:
@@ -10,3 +10,4 @@ Research only. Private mode on. No messages, connection requests, follows or rea
 
 | id | company | city | website | posting says |
 |---|---|---|---|---|
+| 275202d4-ab9a-4fb1-b6d5-7896fe8ea8a0 | Avmax Aviation Services Inc. | Calgary, AB |  | Maintain detailed repair, inspection and certification records and reports. |
