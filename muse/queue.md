@@ -1,4 +1,4 @@
-# Muse queue, 2026-12-24
+# Muse queue, 2026-12-25
 
 1 companies (of 1 waiting). For each, find the one person who owns staff certifications and training records.
 Under 200 staff: owner, president or general manager. 200 to 1000: HR or health & safety manager. Over 1000: contact_name "too large".
@@ -10,4 +10,4 @@ Research only. Private mode on. No messages, connection requests, follows or rea
 
 | id | company | city | website | posting says |
 |---|---|---|---|---|
-| 275202d4-ab9a-4fb1-b6d5-7896fe8ea8a0 | Avmax Aviation Services Inc. | Calgary, AB |  | Maintain detailed repair, inspection and certification records and reports. |
+| abc55802-1c0f-4154-bd1c-f724e9ed41c4 | Great Slave Helicopters 2018 Ltd. | Yellowknife, NT |  | Maintain detailed repair, inspection and certification records and reports. |
